@@ -1,0 +1,8 @@
+rootProject.name = 'order_platform'
+
+include(
+        "common-libs",
+        "order-service",
+        "delivery-service",
+        "payment-service",
+)

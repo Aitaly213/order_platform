@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AmplicodePersistenceUnitSettings">
+    <persistence-units>
+      <persistence-unit moduleName="order-service.main" name="Default">
+        <packages>
+          <package value="org.example.orderservice" />
+        </packages>
+      </persistence-unit>
+      <persistence-unit moduleName="org.example.order_platform.main" name="Default">
+        <packages>
+          <package value="org.example.paymentservice" />
+        </packages>
+      </persistence-unit>
+      <persistence-unit moduleName="order_platform.order-service.main" name="Default">
+        <packages>
+          <package value="org.example.orderservice" />
+        </packages>
+      </persistence-unit>
+      <persistence-unit moduleName="order_platform.payment-service.main" name="Default">
+        <packages>
+          <package value="org.example.paymentservice" />
+        </packages>
+      </persistence-unit>
+      <persistence-unit moduleName="order_platform.delivery-service.main" name="Default">
+        <packages>
+          <package value="org.example.deliveryservice" />
+        </packages>
+      </persistence-unit>
+    </persistence-units>
+  </component>
+</project>

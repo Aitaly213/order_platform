@@ -1,0 +1,42 @@
+package org.example.paymentservice.domain.entities;
+
+
+import jakarta.persistence.*;
+import lombok.AllArgsConstructor;
+import lombok.Getter;
+import lombok.NoArgsConstructor;
+import lombok.Setter;
+import org.example.commonlibs.http.payment.PaymentMethod;
+import org.example.commonlibs.http.payment.PaymentStatus;
+
+import java.math.BigDecimal;
+
+@Entity
+@Getter
+@Setter
+@NamedEntityGraph
+@AllArgsConstructor
+@NoArgsConstructor
+@Table(name = "payments")
+public class PaymentEntities {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.SEQUENCE)
+    @Column(name = "id", nullable = false)
+    private Long id;
+
+    @Column(name = "order_id", nullable = false, unique = true)
+    private Long orderId;
+
+    @Column(name = "amount")
+    private BigDecimal amount;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "payment_status", nullable = false)
+    private PaymentStatus paymentStatus;
+
+    @Enumerated(EnumType.STRING)
+    @Column(name = "payment_method", nullable = false)
+    private PaymentMethod paymentMethod;
+
+}
